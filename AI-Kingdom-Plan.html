@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Kingdom — Architecture &amp; Development Plan</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f7f8f6;color:#172939;font:16px/1.6 system-ui,sans-serif}
+header,pre{background:#102638;color:#eef6fa}header{padding:55px max(6%,calc((100% - 1140px)/2));border-bottom:5px solid #35c7ab}
+header p{max-width:740px;color:#cadddf}small,h3{color:#087564}small{font-weight:bold;letter-spacing:.13em}header small{color:#79e6d3}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.04em;margin:15px 0}h2{font-size:28px;letter-spacing:-.025em;margin-top:0}
+main{width:min(1140px,90%);margin:38px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:5%}
+nav{position:sticky;top:24px;align-self:start;font-size:14px}a{display:block;color:#26435a;text-decoration:none;padding:7px 0}a:hover{color:#087564;text-decoration:underline}
+section{margin-bottom:38px;border-bottom:1px solid #cedbdc;padding-bottom:24px}
+pre,.table{overflow:auto;border-radius:10px}pre{padding:20px;font:14px/1.48 Consolas,monospace}
+table{width:100%;border-collapse:collapse;text-align:left;background:white;font-size:15px}th,td{padding:10px 14px;border-bottom:1px solid #e4ebec}th{background:#dceee9}
+aside{padding:15px 20px;background:#def4ed;border-left:4px solid #09826e}li{margin:4px 0}
+@media(max-width:850px){main{display:block}nav{position:static;margin-bottom:32px}}
+@media print{body{background:white;font-size:10pt}main{display:block;width:100%}nav{display:none}header,pre{background:white;color:black;padding:0}header p,header small{color:black}pre{font-size:9pt;white-space:pre-wrap}pre,.table{overflow:visible}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}td,th{padding:4px;overflow-wrap:anywhere}}
+</style></head><body>
+<header><small>AI KINGDOM &nbsp; / &nbsp; PROPOSAL</small><h1>Architecture &amp;<br>Development Plan</h1>
+<p>One marketing website, five independent React applications and five Python services. A single Git repository lets the products share components and a consistent design while supporting independent builds and deployments.</p></header><main><nav aria-label="Contents"><small>CONTENTS</small><a href="#s0">• &nbsp; Project overview</a>
+<a href="#s1">1 &nbsp; Applications and domains</a>
+<a href="#s2">2 &nbsp; Proposed technology stack</a>
+<a href="#s3">3 &nbsp; Proposed folder structure</a>
+<a href="#s4">4 &nbsp; Shared UI architecture</a>
+<a href="#s5">5 &nbsp; React application structure</a>
+<a href="#s6">6 &nbsp; Python backend architecture</a>
+<a href="#s7">7 &nbsp; Marketing website</a>
+<a href="#s8">8 &nbsp; Local development</a>
+<a href="#s9">9 &nbsp; Development phases</a>
+<a href="#s10">10 &nbsp; Phase 01 checklist</a></nav><div><section id="s0"><small>AI KINGDOM</small><h2>Project overview</h2><p>AI Kingdom demonstrates applied AI engineering through working applications. Each product should also be usable as a standalone service or integrated into an existing business application.</p>
+<h3>Development principles</h3><ul><li>Build modular, reusable components that deploy independently.</li><li>Make AI providers, models and processing strategies configurable.</li><li>Support multiple tenants with strict data isolation.</li><li>Design APIs first and provide embeddable UI components.</li><li>Plan for enterprise security, monitoring and reliability.</li><li>Automate testing and measure AI quality.</li><li>Provide interactive demos and technical documentation.</li><li>Keep infrastructure cost-effective and avoid unnecessary complexity.</li></ul>
+<h3>First product · RAG Studio</h3><p>The detailed plan covers 23 high-level components. The platform will support document management, configurable chunking and embeddings, keyword and vector retrieval, hybrid search, reranking, query optimization, conversational RAG, Agentic RAG, GraphRAG, multimodal RAG, evaluation, security and external integration.</p>
+<p>Users can configure retrieval strategies, chat with their knowledge bases, inspect retrieved content and compare accuracy, performance and cost.</p>
+<h3>How we work</h3><p>Discuss and finalize requirements before implementation. Review architecture and implementation plans before coding. Break work into small, independently testable tasks. Document technical decisions, trade-offs and limitations, and prioritize practical learning throughout.</p></section>
+<section id="s1"><small>SECTION 01</small><h2>Applications and domains</h2><div class="table"><table><tr><th>Application</th><th>Proposed domain</th><th>Purpose</th></tr><tr><td>Marketing website</td><td>aikingdom.com</td><td>Product marketing, portfolio and documentation</td></tr><tr><td>RAG Studio</td><td>app.aikingdom.com</td><td>Configurable enterprise knowledge retrieval</td></tr><tr><td>AI Business Assistant</td><td>assistant.aikingdom.com</td><td>Natural language interaction with business systems</td></tr><tr><td>AI Workflow Automation</td><td>workflow.aikingdom.com</td><td>Agent-based business process automation</td></tr><tr><td>Enterprise MCP Integration Hub</td><td>mcp.aikingdom.com</td><td>Standardized integration between AI models and external systems</td></tr><tr><td>AI Quality Testing Platform</td><td>quality.aikingdom.com</td><td>Automated AI evaluation and regression testing</td></tr></table></div><p>Each frontend has its own entry point, routing, configuration, build and deployment.</p></section>
+<section id="s2"><small>SECTION 02</small><h2>Proposed technology stack</h2><p>React, the latest stable Bootstrap and Python are specified. The remaining technology choices and detailed architecture are open for review before development. Backend and infrastructure choices can be finalized separately.</p><div class="table"><table><tr><th>Layer</th><th>Technology</th></tr><tr><td>Frontend</td><td>React + TypeScript</td></tr><tr><td>Build tool</td><td>Vite</td></tr><tr><td>UI framework</td><td>Bootstrap latest stable</td></tr><tr><td>Styling</td><td>SCSS</td></tr><tr><td>Routing</td><td>React Router</td></tr><tr><td>Server state</td><td>TanStack Query</td></tr><tr><td>Frontend package manager</td><td>pnpm</td></tr><tr><td>Monorepo management</td><td>pnpm Workspaces</td></tr><tr><td>Backend</td><td>Python</td></tr><tr><td>API framework</td><td>FastAPI</td></tr><tr><td>Python package manager</td><td>uv</td></tr><tr><td>Database</td><td>PostgreSQL</td></tr><tr><td>Vector database</td><td>pgvector</td></tr><tr><td>Database migrations</td><td>Alembic</td></tr><tr><td>ORM</td><td>SQLAlchemy</td></tr><tr><td>API documentation</td><td>OpenAPI / Swagger</td></tr><tr><td>Frontend testing</td><td>Vitest + React Testing Library</td></tr><tr><td>Backend testing</td><td>Pytest</td></tr><tr><td>End-to-end testing</td><td>Playwright</td></tr><tr><td>Containerization</td><td>Docker</td></tr><tr><td>Version control</td><td>Git</td></tr><tr><td>CI/CD</td><td>GitHub Actions</td></tr></table></div></section>
+<section id="s3"><small>SECTION 03</small><h2>Proposed folder structure</h2><p>The proposed Git root is <code>D:\Projects\Ai Kingdom\aiking</code>. This tree shows the intended architecture. Introduce individual packages as development requires them.</p><pre>aiking/
+├── frontend/
+│   ├── websites/
+│   │   └── marketing/
+│   ├── apps/
+│   │   ├── rag-studio/
+│   │   ├── business-assistant/
+│   │   ├── workflow-automation/
+│   │   ├── mcp-hub/
+│   │   └── quality-testing/
+│   ├── packages/
+│   │   ├── ui/
+│   │   ├── theme/
+│   │   ├── icons/
+│   │   ├── layouts/
+│   │   ├── hooks/
+│   │   ├── api-client/
+│   │   ├── auth/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   └── config/
+│   ├── package.json
+│   ├── pnpm-workspace.yaml
+│   └── tsconfig.base.json
+├── backend/
+│   ├── services/
+│   │   ├── rag-studio/
+│   │   ├── business-assistant/
+│   │   ├── workflow-automation/
+│   │   ├── mcp-hub/
+│   │   └── quality-testing/
+│   ├── packages/
+│   │   ├── core/
+│   │   ├── auth/
+│   │   ├── database/
+│   │   ├── ai-providers/
+│   │   ├── storage/
+│   │   ├── observability/
+│   │   └── utils/
+│   └── pyproject.toml
+├── infrastructure/
+│   ├── docker/
+│   ├── nginx/
+│   └── deployment/
+├── docs/
+│   ├── architecture/
+│   ├── decisions/
+│   ├── requirements/
+│   ├── api/
+│   └── projects/
+├── scripts/
+├── .github/
+│   └── workflows/
+├── .gitignore
+├── .editorconfig
+├── .env.example
+├── docker-compose.yml
+└── README.md
+</pre></section>
+<section id="s4"><small>SECTION 04</small><h2>Shared UI architecture</h2><p>All six frontends use one shared React UI library and a custom Bootstrap theme. Each application owns its product-specific components.</p>
+<pre>AI Kingdom design system
+  Bootstrap custom theme + React components
+                  ↓
+            Shared packages
+                  ↓
+  Website · RAG Studio · Assistant
+  Workflow · MCP Hub · Quality Testing</pre>
+<h3>Shared UI package</h3><pre>frontend/packages/ui/
+└── src/
+    ├── buttons/
+    ├── forms/
+    ├── inputs/
+    ├── cards/
+    ├── tables/
+    ├── modals/
+    ├── navigation/
+    ├── feedback/
+    ├── charts/
+    ├── loaders/
+    ├── badges/
+    ├── tooltips/
+    └── index.ts
+</pre><h3>Shared theme package</h3><p>Customize Bootstrap through SCSS to establish a consistent AI Kingdom identity.</p><pre>frontend/packages/theme/
+└── src/
+    ├── bootstrap/
+    ├── _variables.scss
+    ├── _colors.scss
+    ├── _typography.scss
+    ├── _spacing.scss
+    ├── _shadows.scss
+    ├── _light.scss
+    ├── _dark.scss
+    └── main.scss
+</pre><h3>Using shared packages</h3><pre>import { Button, Card, Modal } from "@aiking/ui";
+import { DashboardLayout } from "@aiking/layouts";
+import { useAuth } from "@aiking/auth";
+import "@aiking/theme";</pre><p>A shared button update becomes available to all six applications on their next build.</p><div class="table"><table><tr><th>Component</th><th>Ownership</th></tr><tr><td>Buttons</td><td>Shared</td></tr><tr><td>Inputs</td><td>Shared</td></tr><tr><td>Data tables</td><td>Shared</td></tr><tr><td>Authentication screens</td><td>Shared</td></tr><tr><td>Dashboard layout</td><td>Shared</td></tr><tr><td>Notifications</td><td>Shared</td></tr><tr><td>Chat interface</td><td>Shared</td></tr><tr><td>File uploader</td><td>Shared</td></tr><tr><td>Document chunk viewer</td><td>RAG Studio</td></tr><tr><td>Retrieval configuration</td><td>RAG Studio</td></tr><tr><td>Workflow designer</td><td>Workflow Automation</td></tr><tr><td>MCP server inspector</td><td>MCP Hub</td></tr><tr><td>Evaluation dashboards</td><td>Quality Testing</td></tr></table></div><p>Introduce <code>@aiking/ai-ui</code> once reusable AI-specific components emerge.</p></section>
+<section id="s5"><small>SECTION 05</small><h2>React application structure</h2><p>Each product follows the same conventions. RAG Studio illustrates how features fit into an application.</p><pre>frontend/apps/rag-studio/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── features/
+│   │   ├── dashboard/
+│   │   ├── knowledge-bases/
+│   │   ├── documents/
+│   │   ├── chunking/
+│   │   ├── embeddings/
+│   │   ├── retrieval/
+│   │   ├── chat/
+│   │   ├── evaluation/
+│   │   └── settings/
+│   ├── layouts/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
+│   ├── hooks/
+│   ├── types/
+│   ├── App.tsx
+│   └── main.tsx
+├── tests/
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+</pre></section>
+<section id="s6"><small>SECTION 06</small><h2>Python backend architecture</h2><p>Independent FastAPI services use shared Python libraries. Third-party business applications can integrate directly through each API without requiring the AI Kingdom frontend.</p>
+<pre>React applications
+        ↓
+API gateway / proxy
+        ↓
+RAG · Assistant · Workflow · MCP · Quality APIs
+        ↓
+Shared Python libraries
+Auth · Database · AI providers · Storage · Logging</pre>
+<h3>Proposed API endpoints</h3><div class="table"><table><tr><th>Service</th><th>API</th></tr><tr><td>RAG Studio</td><td>api.aikingdom.com/rag/v1/</td></tr><tr><td>Business Assistant</td><td>api.aikingdom.com/assistant/v1/</td></tr><tr><td>Workflow Automation</td><td>api.aikingdom.com/workflow/v1/</td></tr><tr><td>MCP Hub</td><td>api.aikingdom.com/mcp/v1/</td></tr><tr><td>Quality Testing</td><td>api.aikingdom.com/quality/v1/</td></tr></table></div><h3>Individual backend service</h3><pre>backend/services/rag-studio/
+├── src/
+│   └── rag_studio/
+│       ├── api/
+│       │   └── v1/
+│       ├── core/
+│       ├── models/
+│       ├── schemas/
+│       ├── repositories/
+│       ├── services/
+│       ├── pipelines/
+│       ├── workers/
+│       └── main.py
+├── migrations/
+├── tests/
+├── pyproject.toml
+├── Dockerfile
+└── README.md
+</pre></section>
+<section id="s7"><small>SECTION 07</small><h2>Marketing website</h2><p>The website serves as a professional portfolio and introduces the products to potential business customers. Static prerendering is proposed for SEO while retaining React and the shared component library.</p>
+<h3>Proposed pages</h3><pre>aikingdom.com/
+├── Home
+├── Products
+│   ├── RAG Studio
+│   ├── AI Business Assistant
+│   ├── AI Workflow Automation
+│   ├── Enterprise MCP Integration Hub
+│   └── AI Quality Testing Platform
+├── Live Demos
+├── Solutions
+├── Architecture
+├── Documentation
+├── About
+└── Contact</pre>
+<h3>Each product page</h3><ul><li>Business problem and proposed AI solution</li><li>Key capabilities and interactive demonstration</li><li>Technical architecture and integration options</li><li>Performance and evaluation results</li><li>Launch application button</li></ul></section>
+<section id="s8"><small>SECTION 08</small><h2>Local development</h2><p>Run each application independently so developers can start only the product they are working on and minimize local resource consumption.</p><div class="table"><table><tr><th>Application</th><th>Frontend</th><th>Backend</th></tr><tr><td>Marketing</td><td>localhost:3000</td><td>—</td></tr><tr><td>RAG Studio</td><td>localhost:3001</td><td>localhost:8001</td></tr><tr><td>Business Assistant</td><td>localhost:3002</td><td>localhost:8002</td></tr><tr><td>Workflow Automation</td><td>localhost:3003</td><td>localhost:8003</td></tr><tr><td>MCP Hub</td><td>localhost:3004</td><td>localhost:8004</td></tr><tr><td>Quality Testing</td><td>localhost:3005</td><td>localhost:8005</td></tr></table></div></section>
+<section id="s9"><small>SECTION 09</small><h2>Development phases</h2><div class="table"><table><tr><th>Phase</th><th>Deliverable</th></tr><tr><td>01</td><td>Repository initialization and folder structure</td></tr><tr><td>02</td><td>React, TypeScript, Vite and pnpm workspace setup</td></tr><tr><td>03</td><td>Bootstrap theme and shared design system</td></tr><tr><td>04</td><td>Shared React component library</td></tr><tr><td>05</td><td>Marketing website</td></tr><tr><td>06</td><td>Five application shells with independent routing</td></tr><tr><td>07</td><td>Python and FastAPI backend foundation</td></tr><tr><td>08</td><td>Authentication and multi-tenancy</td></tr><tr><td>09</td><td>RAG Studio implementation across 23 components</td></tr><tr><td>10</td><td>Remaining four AI products</td></tr><tr><td>11</td><td>Production deployment and monitoring</td></tr></table></div><p>Include testing and documentation in every phase.</p></section>
+<section id="s10"><small>SECTION 10</small><h2>Phase 01 checklist</h2><aside><strong>Planning only.</strong> Phase 01 requires a separate explicit “Go” before any repository or folder changes.</aside><ol><li>☐ Create D:\Projects\Ai Kingdom\aiking.</li><li>☐ Initialize Git inside aiking with the main branch.</li><li>☐ Create frontend, backend and supporting directories.</li><li>☐ Create the marketing website directory.</li><li>☐ Create all five React application directories.</li><li>☐ Create all five Python service directories.</li><li>☐ Create shared package directories.</li><li>☐ Add .gitignore.</li><li>☐ Add .editorconfig.</li><li>☐ Add an initial README.md.</li><li>☐ Add .gitkeep where required to track empty directories.</li><li>☐ Verify the repository structure.</li></ol><p>Phase 01 excludes dependency installation and application implementation. Leave the five existing empty folders outside aiking untouched unless their removal is explicitly authorized.</p></section></div></main></body></html>
