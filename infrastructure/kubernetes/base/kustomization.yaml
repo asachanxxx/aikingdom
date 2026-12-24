@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - marketing.yaml
+  - rag-studio.yaml
+  - business-assistant.yaml
+  - workflow-automation.yaml
+  - mcp-hub.yaml
+  - quality-testing.yaml
+# All apps run the same Nginx configuration. Apply pod settings once.
+patches:
+  - target:
+      kind: Deployment
+    path: runtime.yaml

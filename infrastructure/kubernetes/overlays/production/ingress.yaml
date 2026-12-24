@@ -1,0 +1,75 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontends
+  annotations:
+    # cert-manager creates and renews the certificate in this namespace.
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - secretName: frontend-tls
+      hosts:
+        - aikingdom.com
+        - rag.aikingdom.com
+        - assistant.aikingdom.com
+        - workflow.aikingdom.com
+        - mcp.aikingdom.com
+        - quality.aikingdom.com
+  rules:
+    - host: aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: marketing
+                port: {number: 80}
+    - host: rag.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rag-studio
+                port: {number: 80}
+    - host: assistant.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: business-assistant
+                port: {number: 80}
+    - host: workflow.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: workflow-automation
+                port: {number: 80}
+    - host: mcp.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mcp-hub
+                port: {number: 80}
+    - host: quality.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quality-testing
+                port: {number: 80}

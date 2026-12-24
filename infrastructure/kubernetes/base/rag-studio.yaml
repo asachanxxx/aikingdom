@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-studio
+spec:
+  selector:
+    matchLabels: {app: rag-studio}
+  template:
+    metadata:
+      labels: {app: rag-studio}
+    spec:
+      containers:
+        - name: web
+          # The release workflow replaces this placeholder with a registry digest.
+          image: ghcr.io/asachanxxx/aikingdom-rag-studio:unreleased
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-studio
+spec:
+  selector: {app: rag-studio}
+  ports:
+    - {port: 80, targetPort: http}

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketing
+spec:
+  selector:
+    matchLabels: {app: marketing}
+  template:
+    metadata:
+      labels: {app: marketing}
+    spec:
+      containers:
+        - name: web
+          # The release workflow replaces this placeholder with a registry digest.
+          image: ghcr.io/asachanxxx/aikingdom-marketing:unreleased
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketing
+spec:
+  selector: {app: marketing}
+  ports:
+    - {port: 80, targetPort: http}

@@ -1,0 +1,75 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontends
+  annotations:
+    # cert-manager creates and renews the certificate in this namespace.
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - secretName: frontend-tls
+      hosts:
+        - staging.aikingdom.com
+        - staging.rag.aikingdom.com
+        - staging.assistant.aikingdom.com
+        - staging.workflow.aikingdom.com
+        - staging.mcp.aikingdom.com
+        - staging.quality.aikingdom.com
+  rules:
+    - host: staging.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: marketing
+                port: {number: 80}
+    - host: staging.rag.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rag-studio
+                port: {number: 80}
+    - host: staging.assistant.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: business-assistant
+                port: {number: 80}
+    - host: staging.workflow.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: workflow-automation
+                port: {number: 80}
+    - host: staging.mcp.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mcp-hub
+                port: {number: 80}
+    - host: staging.quality.aikingdom.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quality-testing
+                port: {number: 80}

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workflow-automation
+spec:
+  selector:
+    matchLabels: {app: workflow-automation}
+  template:
+    metadata:
+      labels: {app: workflow-automation}
+    spec:
+      containers:
+        - name: web
+          # The release workflow replaces this placeholder with a registry digest.
+          image: ghcr.io/asachanxxx/aikingdom-workflow-automation:unreleased
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workflow-automation
+spec:
+  selector: {app: workflow-automation}
+  ports:
+    - {port: 80, targetPort: http}

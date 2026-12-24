@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quality-testing
+spec:
+  selector:
+    matchLabels: {app: quality-testing}
+  template:
+    metadata:
+      labels: {app: quality-testing}
+    spec:
+      containers:
+        - name: web
+          # The release workflow replaces this placeholder with a registry digest.
+          image: ghcr.io/asachanxxx/aikingdom-quality-testing:unreleased
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quality-testing
+spec:
+  selector: {app: quality-testing}
+  ports:
+    - {port: 80, targetPort: http}

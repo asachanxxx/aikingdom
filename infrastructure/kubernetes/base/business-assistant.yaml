@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: business-assistant
+spec:
+  selector:
+    matchLabels: {app: business-assistant}
+  template:
+    metadata:
+      labels: {app: business-assistant}
+    spec:
+      containers:
+        - name: web
+          # The release workflow replaces this placeholder with a registry digest.
+          image: ghcr.io/asachanxxx/aikingdom-business-assistant:unreleased
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: business-assistant
+spec:
+  selector: {app: business-assistant}
+  ports:
+    - {port: 80, targetPort: http}
