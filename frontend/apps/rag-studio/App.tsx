@@ -1,26 +1,21 @@
-import { HashRouter, Routes, Route } from "react-router";
-import { Workspace, Preview } from "../../packages/layouts/Workspace";
-const pages = [
-  { label: "Knowledge bases", path: "knowledge-bases" },
-  { label: "Documents", path: "documents" },
-  { label: "Chat", path: "chat" },
-];
+import { Workspace } from "../../packages/layouts/Workspace";
+import { pages } from "./pages";
 export default function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route element={<Workspace title="RAG Studio" pages={pages} />}>
-          <Route index element={<Preview title="RAG Studio" />} />
-          {pages.map((page) => (
-            <Route
-              key={page.path}
-              path={page.path}
-              element={<Preview title={page.label} />}
-            />
-          ))}
-          <Route path="*" element={<h1>Page not found</h1>} />
-        </Route>
-      </Routes>
-    </HashRouter>
+    <Workspace
+      id="rag"
+      title="RAG Studio"
+      pages={pages}
+      cards={["knowledge-bases", "documents", "chat"]}
+      guide={{
+        heading: "From documents to answers",
+        description: "Explore the steps behind a grounded answer.",
+        steps: [
+          ["Knowledge base", "Group related documents in one place."],
+          ["Retrieval", "Find passages relevant to a question."],
+          ["Answer", "Read the response alongside its sources."],
+        ],
+      }}
+    />
   );
 }
