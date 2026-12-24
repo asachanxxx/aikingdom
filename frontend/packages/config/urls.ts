@@ -1,4 +1,4 @@
-import sites from "./sites.json";
+﻿import sites from "./sites.json";
 export function siteUrl(id: keyof typeof sites) {
   const override = import.meta.env[
     "VITE_" + id.replaceAll("-", "_").toUpperCase() + "_URL"
@@ -19,5 +19,7 @@ export function siteUrl(id: keyof typeof sites) {
       "/"
     );
   }
-  return "https://" + site.domain + "/";
+  // Both Kubernetes environments use the same image. Keep cross-app links in the current environment.
+  const prefix = hostname.startsWith("staging.") ? "staging." : "";
+  return "https://" + prefix + site.domain + "/";
 }

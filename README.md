@@ -33,3 +33,24 @@ The marketing site lives in `frontend/websites/marketing`. Shared frontend and P
 Deployment configuration belongs in `infrastructure`, automation in `scripts` and `.github/workflows`, and technical documentation in `docs`.
 
 Open the [architecture and development plan](AI-Kingdom-Plan.html) locally in a browser. The existing repository root serves as the proposed `aiking` directory.
+
+## Docker development
+
+Run these commands from the repository root with Docker Desktop running Linux containers.
+
+1. Check the resolved services with `docker compose config --services`.
+2. Build the shared image and start all six apps with `docker compose up --build --wait`. To start only RAG Studio, append `rag-studio`.
+3. Check health with `docker compose ps`. Inspect startup logs with `docker compose logs rag-studio`.
+4. Open http://127.0.0.1:5173 for marketing or http://127.0.0.1:5174 for RAG Studio. The other products use ports 5175 through 5178. Use the IPv4 address because localhost can resolve to IPv6.
+5. For live editing, run `docker compose up --build --watch` in the foreground. Without Watch, rerun the build command after source changes.
+6. Stop and remove this project's containers and network with `docker compose down`.
+
+The Dockerfile caches dependencies using the workspace manifests and lockfile. Compose runs each package in its own container using the same image. Shared source edits sync to all running apps in Watch mode. These Vite servers are for local development only. Avoid running native servers on the same IPv4 ports.
+
+## Server deployment
+
+See the [Kubernetes deployment guide](infrastructure/DEPLOYMENT.md) for staging, production, approvals and rollback.
+
+### CI/CD status
+
+Frontend delivery is paused in GitHub Actions. Run builds and browser tests locally until it is enabled. The deploy workflow can only be called by the delivery workflow. Before resuming, review the deployment guide and confirm the deployment variable and environment protections. Re-enable Frontend delivery in GitHub Actions when ready.

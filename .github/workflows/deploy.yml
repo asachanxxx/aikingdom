@@ -1,0 +1,32 @@
+name: Deploy frontend release
+on:
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  rollout:
+    # Configure required reviewers on the production environment before enabling.
+    environment: ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    concurrency: aikingdom-${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-images
+      - name: Apply the exact images from this build
+        env:
+          TARGET: ${{ inputs.target }}
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+        run: |
+          umask 077
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          trap 'rm -f "$KUBECONFIG"' EXIT
+          test -n "$KUBE_CONFIG"
+          printf '%s' "$KUBE_CONFIG" > "$KUBECONFIG"
+          unset KUBE_CONFIG
+          bash infrastructure/rollout.sh "$TARGET"

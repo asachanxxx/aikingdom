@@ -1,0 +1,2 @@
+# Bash entry points must also work in Windows checkouts using Git Bash.
+*.sh text eol=lf

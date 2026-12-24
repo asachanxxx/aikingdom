@@ -1,0 +1,72 @@
+name: aikingdom
+
+# YAML anchor keeps build, file sync and health checks identical for all apps.
+x-frontend: &frontend
+  image: aikingdom-frontend:dev
+  build: ./frontend
+  pull_policy: never
+  init: true
+  # The browser uses host ports, not Docker service names. Keep these in sync
+  # with frontend/packages/config/sites.json and each package's dev script.
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 15s
+    start_period: 10s
+    start_interval: 2s
+    timeout: 5s
+    retries: 3
+  develop:
+    watch:
+      # Run with --watch for hot reload. .dockerignore excludes host node_modules.
+      - action: sync
+        path: ./frontend
+        target: /workspace
+        ignore: ["**/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "Dockerfile"]
+      # Dependency changes require a fresh Linux install.
+      - action: rebuild
+        path: ./frontend
+        include: ["package.json", "apps/*/package.json", "websites/*/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "Dockerfile"]
+
+# Vite listens on the container network. Only this computer can access published ports.
+services:
+  marketing:
+    <<: *frontend
+    working_dir: /workspace/websites/marketing
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5173" }
+    ports: ["127.0.0.1:5173:5173"]
+
+  rag-studio:
+    <<: *frontend
+    working_dir: /workspace/apps/rag-studio
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5174" }
+    ports: ["127.0.0.1:5174:5174"]
+
+  business-assistant:
+    <<: *frontend
+    working_dir: /workspace/apps/business-assistant
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5175" }
+    ports: ["127.0.0.1:5175:5175"]
+
+  workflow-automation:
+    <<: *frontend
+    working_dir: /workspace/apps/workflow-automation
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5176" }
+    ports: ["127.0.0.1:5176:5176"]
+
+  mcp-hub:
+    <<: *frontend
+    working_dir: /workspace/apps/mcp-hub
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5177" }
+    ports: ["127.0.0.1:5177:5177"]
+
+  quality-testing:
+    <<: *frontend
+    working_dir: /workspace/apps/quality-testing
+    command: ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+    environment: { PORT: "5178" }
+    ports: ["127.0.0.1:5178:5178"]

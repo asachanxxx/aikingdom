@@ -1,0 +1,12 @@
+# Keep host dependencies, generated files and local credentials out of Linux.
+**/node_modules
+**/dist
+**/.vite
+**/coverage
+**/.env*
+**/.npmrc
+**/*.log
+**/*.pem
+**/*.key
+**/test-results
+**/playwright-report
