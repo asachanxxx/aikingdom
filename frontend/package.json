@@ -4,9 +4,9 @@
   "type": "module",
   "packageManager": "pnpm@10.34.10",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "npx --yes pnpm@10.34.10 -r --parallel run dev",
+    "build": "npx --yes pnpm@10.34.10 -r run build",
+    "preview": "npx --yes pnpm@10.34.10 -r --parallel run preview",
     "test": "playwright test"
   },
   "dependencies": {

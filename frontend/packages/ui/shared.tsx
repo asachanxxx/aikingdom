@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router";
+import { siteUrl } from "../config/urls";
 import { useEffect, useState } from "react";
 export const products = [
   [
@@ -31,7 +31,7 @@ export const products = [
     "Compare model responses and track regressions.",
     "M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6",
   ],
-];
+] as const;
 export function Icon({ path }: { path: string }) {
   return (
     <svg
@@ -51,7 +51,7 @@ export function Icon({ path }: { path: string }) {
 }
 export function Brand() {
   return (
-    <Link className="brand" to="/">
+    <a className="brand" href={siteUrl("marketing")}>
       <svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36">
         <rect width="36" height="36" rx="10" fill="#146650" />
         <path
@@ -60,7 +60,7 @@ export function Brand() {
         />
       </svg>
       AI Kingdom
-    </Link>
+    </a>
   );
 }
 export function Theme() {

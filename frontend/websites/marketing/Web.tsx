@@ -1,30 +1,9 @@
-﻿import { useEffect } from "react";
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { siteUrl } from "../../packages/config/urls";
 import { Brand, Theme, products, Icon } from "../../packages/ui/shared";
 import Network from "./Network";
 import "./web.css";
-const examples = [
-  [
-    "What’s our return policy for opened items?",
-    "Find the exact paragraph in the returns handbook and check it alongside the answer.",
-  ],
-  [
-    "Which orders are still waiting for payment?",
-    "Ask about overdue invoices in plain language and see the orders that need a follow-up.",
-  ],
-  [
-    "A customer reports a broken delivery. What happens next?",
-    "Read the message, find the order and draft a replacement request for review.",
-  ],
-  [
-    "Can our assistant check stock before promising a delivery?",
-    "Connect the assistant to an inventory tool so it can check availability.",
-  ],
-  [
-    "Did the new model miss anything?",
-    "Run the same customer questions through both versions and compare the answers.",
-  ],
-];
+import ProductArt from "./ProductArt";
 const arrow = <Icon path="M4 12h16m-7-7 7 7-7 7" />;
 export default function Web() {
   useEffect(() => {
@@ -46,9 +25,9 @@ export default function Web() {
             About
           </a>
           <Theme />
-          <Link className="action" to="/app">
+          <a className="action" href={siteUrl("rag-studio")}>
             Open app <Icon path="M5 19 19 5M6 5h13v13" />
-          </Link>
+          </a>
         </nav>
       </header>
       <main>
@@ -76,19 +55,16 @@ export default function Web() {
         <section id="products" className="border-top">
           <small>Products / 01–05</small>
           <h2>What would you like to do?</h2>
-          {products.map(([id, name, , path], i) => (
-            <Link className="useCase" key={id} to={"/app/" + id}>
-              <span>
-                <Icon path={path} />
-                {name}
-              </span>
-              <div>
-                <h3>{examples[i][0]}</h3>
-                <p>{examples[i][1]}</p>
-              </div>
-              {arrow}
-            </Link>
-          ))}
+          <div className="showcase">
+            {products.map(([id, name, description]) => (
+              <a className="useCase" key={id} href={siteUrl(id)}>
+                <ProductArt id={id} />
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <span>Explore {arrow}</span>
+              </a>
+            ))}
+          </div>
         </section>
         <section id="about">
           <small>About AI Kingdom</small>
@@ -99,9 +75,9 @@ export default function Web() {
             question about a document, I want to see exactly where the answer
             came from.
           </p>
-          <Link className="action" to="/app/rag-studio">
+          <a className="action" href={siteUrl("rag-studio")}>
             Preview RAG Studio {arrow}
-          </Link>
+          </a>
         </section>
       </main>
       <footer className="bar">
