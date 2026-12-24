@@ -57,3 +57,64 @@ test("Product illustrations support motion preferences and dark mode", async ({
     ).toBeGreaterThan(150);
   }
 });
+test("RAG Studio remembers navigation and switches apps", async ({ page }) => {
+  await page.goto("http://127.0.0.1:4182/");
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Expand sidebar" }),
+  ).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByRole("textbox", { name: "Page name" }).fill("embed");
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Embeddings" })
+    .click();
+  await expect(page.locator("h1")).toHaveText("Embeddings");
+  for (const port of [4183, 4184, 4185, 4186, 4182]) {
+    await page.getByRole("button", { name: "Application explorer" }).click();
+    await expect(page.locator("#app-list a")).toHaveCount(6);
+    await page
+      .locator('#app-list a[href="http://127.0.0.1:' + port + '/"]')
+      .click();
+    await expect(page).toHaveURL("http://127.0.0.1:" + port + "/");
+  }
+});
+for (const [port, label] of [
+  [4183, "Reports"],
+  [4184, "Run history"],
+  [4185, "Connections"],
+  [4186, "Comparisons"],
+] as const) {
+  test("Shared dashboard and navigation on " + port, async ({ page }) => {
+    await page.goto("http://127.0.0.1:" + port);
+    await expect(page.locator(".studioCards a")).toHaveCount(3);
+    await expect(page.locator(".studioName")).toHaveText(await page.title());
+    await page.getByRole("button", { name: "Collapse sidebar" }).click();
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Expand sidebar" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Dark mode" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "dark");
+    await page.keyboard.press("Control+k");
+    await page.getByRole("textbox", { name: "Page name" }).fill(label);
+    await page.getByRole("dialog").getByRole("link", { name: label }).click();
+    await expect(page.locator("h1")).toHaveText(label);
+    await page.setViewportSize({ width: 320, height: 760 });
+    await page.getByRole("button", { name: "Navigation" }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Overview" })
+      .click();
+    await expect(page.locator(".studioCards")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth &&
+          document.querySelector("main")!.scrollWidth <=
+            document.querySelector("main")!.clientWidth,
+      ),
+    ).toBeTruthy();
+  });
+}

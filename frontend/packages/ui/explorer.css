@@ -1,0 +1,64 @@
+﻿.appGrid {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+.appGrid:hover,
+.appGrid:focus-visible {
+  background: var(--soft);
+  color: var(--accent);
+}
+#app-list {
+  inset: 58px auto auto 10px;
+  margin: 0;
+  padding: 12px;
+  width: min(365px, calc(100vw - 20px));
+  max-height: calc(100dvh - 70px);
+  background: var(--bs-body-bg);
+  color: var(--ink);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 14px;
+  box-shadow: 0 12px 48px #001c1933;
+}
+#app-list strong,
+#app-list a {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+}
+#app-list strong {
+  font-size: 19px;
+}
+#app-list svg {
+  flex: none;
+  color: var(--accent);
+}
+#app-list a {
+  border-radius: 8px;
+}
+#app-list a:hover,
+#app-list [aria-current] {
+  background: var(--soft);
+}
+#app-list a:last-child {
+  margin-top: 8px;
+  border-top: 1px solid var(--bs-border-color);
+  justify-content: space-between;
+}
+@media (max-width: 420px) {
+  .workspace .bar {
+    gap: 2px;
+    padding-inline: 5px !important;
+  }
+  .workspace .brand {
+    font-size: 15px;
+    gap: 4px;
+  }
+}
