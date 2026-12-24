@@ -1,0 +1,32 @@
+{
+  "marketing": {
+    "port": 5173,
+    "preview": 4181,
+    "domain": "aikingdom.com"
+  },
+  "rag-studio": {
+    "port": 5174,
+    "preview": 4182,
+    "domain": "rag.aikingdom.com"
+  },
+  "business-assistant": {
+    "port": 5175,
+    "preview": 4183,
+    "domain": "assistant.aikingdom.com"
+  },
+  "workflow-automation": {
+    "port": 5176,
+    "preview": 4184,
+    "domain": "workflow.aikingdom.com"
+  },
+  "mcp-hub": {
+    "port": 5177,
+    "preview": 4185,
+    "domain": "mcp.aikingdom.com"
+  },
+  "quality-testing": {
+    "port": 5178,
+    "preview": 4186,
+    "domain": "quality.aikingdom.com"
+  }
+}
