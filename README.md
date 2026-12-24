@@ -50,3 +50,7 @@ The Dockerfile caches dependencies using the workspace manifests and lockfile. C
 ## Server deployment
 
 See the [Kubernetes deployment guide](infrastructure/DEPLOYMENT.md) for staging, production, approvals and rollback.
+
+### CI/CD status
+
+Frontend delivery is paused in GitHub Actions. Run builds and browser tests locally until it is enabled. The deploy workflow can only be called by the delivery workflow. Before resuming, review the deployment guide and confirm the deployment variable and environment protections. Re-enable Frontend delivery in GitHub Actions when ready.
